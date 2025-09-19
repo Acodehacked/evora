@@ -10,6 +10,7 @@ interface Student {
   college: string;
   year: string;
   dept: string;
+  phone: string;
   timetaken: string;
   timestamp?: Date;
 }
@@ -21,6 +22,7 @@ export default function LeaderboardPage() {
     college: '',
     year: '',
     dept: '',
+    phone: '',
     timetaken: ''
   });
   const [loading, setLoading] = useState(false);
@@ -75,6 +77,7 @@ export default function LeaderboardPage() {
         college: '',
         year: '',
         dept: '',
+        phone: '',
         timetaken: ''
       });
 
@@ -224,6 +227,22 @@ export default function LeaderboardPage() {
               </div>
 
               <div>
+                <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-1">
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                  required
+                  className="w-full px-3 py-2 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-white bg-gray-700 placeholder-gray-400"
+                  placeholder="e.g., +1234567890"
+                />
+              </div>
+
+              <div>
                 <label htmlFor="timetaken" className="block text-sm font-medium text-gray-300 mb-1">
                   Time Taken (HH:MM:SS)
                 </label>
@@ -294,6 +313,9 @@ export default function LeaderboardPage() {
                             <h3 className="font-semibold text-white">{student.name}</h3>
                             <p className="text-sm text-gray-300">
                               {student.college} • {student.year} • {student.dept}
+                            </p>
+                            <p className="text-xs text-gray-400">
+                              {student.phone}
                             </p>
                           </div>
                         </div>
